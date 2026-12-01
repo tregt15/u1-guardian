@@ -25,6 +25,7 @@ from guardian.ai.diagnosis import Diagnoser
 from guardian.ai.gcode_view import GcodeFollower, draw_top
 from guardian.camera.calibration import CameraSetup
 from guardian.camera.setup_moves import HOME, PARK, TOP_Z, Z5, SetupMover
+from guardian.ai.remote import shrink_picture
 from guardian.camera.match import decode as decode_jpeg
 from guardian.camera.simulate import render as render_simulation
 from guardian.camera.match import score as match_score
@@ -143,7 +144,9 @@ class App:
             connected=lambda: self.client.connected, move=self.client.setup_move, picture=self._fresh_frame,
             camera_on=self.client.start_camera_monitor, bed_z=self._bed_z, save=self.save_frame,
             audit=lambda msg, meta: self.db.log("controls", "warning", msg, meta))
-        self.ai = AiService(cfg.ai, self.clock, key_fn=lambda: secrets_store.ai_key(self.cfg))
+        self.ai = AiService(cfg.ai, self.clock, key_fn=lambda: secrets_store.ai_key(self.cfg),
+                            shrink=lambda data, px: shrink_picture(self.ffmpeg, data, px),
+                            usage_file=cfg.storage.resolved_data_dir() / "ai_usage.json")
         self.vision = VisionWatcher(self.ai, self.clock, print_state=lambda: self.tracker.print_state,
                                     get_frame=self._fresh_frame, report=self._report,
                                     save_evidence=self._save_ai_pictures,

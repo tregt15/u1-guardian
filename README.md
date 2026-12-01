@@ -63,6 +63,8 @@ Turn them all off and Guardian only reads.
 
 Off until you turn it on. Use a local model through [Ollama](https://ollama.com), or your own API key for an OpenAI-compatible service or Claude. With an online service, the camera pictures for each check go to that company. The key is kept in `secrets.json` in the data folder and is never shown or exported.
 
+Online services charge per token, so a token saver is on by default and you can set a daily token limit. See [docs/ai-token-use.md](docs/ai-token-use.md).
+
 ## Email alerts
 
 Optional. Add your own [Resend](https://resend.com) key and address on the Settings page. Clips are never attached.

@@ -86,6 +86,13 @@ FIELDS: list[dict[str, Any]] = [
     {"key": "ai.min_confidence", "group": "AI", "label": "How sure the AI must be before Guardian acts",
      "kind": "choice_num", "options": {"0.6": "Fairly sure", "0.7": "Quite sure", "0.85": "Very sure"},
      "help": "Very sure means fewer false alarms but more missed problems."},
+    {"key": "ai.save_tokens", "group": "AI", "label": "Save tokens (online AI only)", "kind": "bool",
+     "help": "Sends smaller pictures, checks a print at most every 3 minutes (sooner when it sees a problem), runs the "
+             "compare check every 5th time and asks newer Claude models to think less. Turn off only if your service is free."},
+    {"key": "ai.daily_token_limit", "group": "AI", "label": "Daily token limit (online AI only)", "kind": "number",
+     "min": 0, "max": 1000000000,
+     "help": "AI checks stop for the rest of the day (UTC) once this many tokens are used. 0 means no limit. "
+             "The dashboard shows when checks are skipped."},
     {"key": "ai.diagnose", "group": "AI", "label": "Write a diagnosis after", "kind": "choice",
      "options": {"off": "Never", "stops": "Prints that stop or fail", "all": "Every incident"},
      "help": "The AI reads the timeline, logs and pictures and guesses the cause. Sent by email if email is on."},

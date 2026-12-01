@@ -19,7 +19,7 @@ from pathlib import Path
 from typing import Any
 
 from guardian.ai.ollama import OllamaError
-from guardian.ai.vision import AiService
+from guardian.ai.vision import DIAGNOSIS_MAX_TOKENS, AiService
 from guardian.clock import Clock, from_iso, to_iso
 from guardian.config import Config
 from guardian.storage.db import Database
@@ -239,7 +239,8 @@ class Diagnoser:
         else:
             evidence += "\n\nPICTURES: none (no footage)."
         try:
-            answer = tidy(await self.ai.ask(PROMPT.format(evidence=evidence), frames, num_ctx=12288))
+            answer = tidy(await self.ai.ask(PROMPT.format(evidence=evidence), frames, num_ctx=12288,
+                                            max_tokens=DIAGNOSIS_MAX_TOKENS))
         except OllamaError as exc:
             self.last_error = str(exc)
             self._save(folder, {"available": False, "note": f"The AI could not answer: {exc}"})

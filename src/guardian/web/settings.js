@@ -111,6 +111,15 @@ function drawAiBox() {
         el("button", { type: "button", class: "btn btn-primary btn-sm", onclick: () => saveKey(keyIn.value) }, "Save key"),
         r.api_key_source === "settings" ? el("button", { type: "button", class: "btn btn-danger-quiet btn-sm", onclick: () => saveKey("") }, ic("i-trash", "sm"), "Remove key") : null)));
     parts.push(el("p", { class: "small muted" }, "Model: " + (r.model || "not set") + ". Connection: " + (r.remote_message || "not checked yet") + "."));
+    const u = r.usage;
+    if (u) {
+      const n = (x) => Number(x || 0).toLocaleString();
+      const today = (u.today_in || 0) + (u.today_out || 0);
+      parts.push(el("p", { class: "small muted" }, "Tokens today (UTC): " + n(today) + " in " + n(u.today_calls) + " requests ("
+        + n(u.today_in) + " in, " + n(u.today_out) + " out)"
+        + (r.daily_token_limit ? ". Daily limit: " + n(r.daily_token_limit) : "") + ". All time: "
+        + n((u.total_in || 0) + (u.total_out || 0)) + ". Token saver is " + (r.save_tokens ? "on" : "off") + "."));
+    }
     aiBox.replaceChildren(...parts);
     return;
   }

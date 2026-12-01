@@ -239,6 +239,11 @@ class AiConfig(_Section):
     min_confidence: float = Field(default=0.7, ge=0.0, le=1.0)
     diagnose: Literal["off", "stops", "all"] = "stops"  # write an AI diagnosis after an incident
     timeout_s: float = Field(default=180.0, ge=10, le=1800)
+    # Only for online services (they charge per token). Smaller pictures, a print check at most every 3 minutes, the
+    # compare check every 5th time, and less thinking on newer Claude models. See docs/ai-token-use.md.
+    save_tokens: bool = True
+    # Online services only. Stop asking once this many tokens were used today (UTC day). 0 means no limit.
+    daily_token_limit: int = Field(default=0, ge=0, le=1_000_000_000)
 
     @model_validator(mode="after")
     def _check_url(self) -> AiConfig:

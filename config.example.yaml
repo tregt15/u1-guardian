@@ -59,6 +59,8 @@ ai:
   print_check_every_s: 60
   min_confidence: 0.7
   diagnose: stops             # off | stops | all
+  save_tokens: true           # online AI only: smaller pictures, fewer checks. See docs/ai-token-use.md
+  daily_token_limit: 0        # online AI only: stop asking after this many tokens a day (UTC). 0 = no limit
 
 # The Settings page saves changes to settings.yaml in the data folder. Those win over this file.
 
